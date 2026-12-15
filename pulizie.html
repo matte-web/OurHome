@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <!-- Impostazioni e fogli di stile della sezione pulizie. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f4ed">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="OurHome">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <title>Pulizie di casa | OurHome</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="pulizie.css">
+    <link rel="stylesheet" href="selects.css">
+    <script src="selects.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="app-context.js" defer></script>
+    <script src="pulizie.js" defer></script>
+</head>
+<body>
+    <!-- Navigazione tra le sezioni della casa condivisa. -->
+    <header class="topbar">
+        <a class="brand" href="dashboard.html"><span aria-hidden="true">&#8962;</span> OurHome</a>
+        <nav aria-label="Navigazione principale">
+            <a href="dashboard.html">Riepilogo</a>
+            <a href="attivita.html">Attività</a>
+            <a class="active" href="pulizie.html">Pulizie</a>
+            <a href="spese.html">Spese</a>
+            <a href="coinquilini.html">Coinquilini</a>
+        </nav>
+        <details class="account-menu">
+            <summary>Account</summary>
+            <div class="account-menu-panel">
+                <div class="household-switcher" aria-label="Cambia casa"></div>
+                <a class="create-household-link" href="dashboard.html?create-house=1">Crea un'altra casa</a>
+                <a class="edit-household-name-link" href="dashboard.html?edit-home-name=1">Cambia il mio nome in questa casa</a>
+                <a class="edit-household-link" href="dashboard.html?edit-house=1">Modifica casa</a>
+                <a class="logout" href="index.html">Esci</a>
+            </div>
+        </details>
+    </header>
+
+    <main class="dashboard cleaning-page">
+        <a class="back-to-dashboard" href="dashboard.html"><span aria-hidden="true">&larr;</span> Torna al riepilogo</a>
+        <section class="cleaning-intro">
+            <div>
+                <p class="eyebrow">CASA PULITA, TUTTI CONTENTI</p>
+                <h1>Turni di pulizia</h1>
+                <p class="muted">Organizzate i turni di pulizia tra i vostri coiquilini .</p>
+            </div>
+            <div class="cleaning-progress"><strong id="due-count">0</strong><span>da fare oggi</span></div>
+        </section>
+
+        <!-- Crea un turno scegliendo stanza, pulizia, coinquilino e frequenza. -->
+        <section class="panel cleaning-form-panel" aria-labelledby="cleaning-form-title">
+            <p class="eyebrow">NUOVO TURNO</p>
+            <h2 id="cleaning-form-title">Aggiungi una pulizia</h2>
+            <form id="cleaning-form" class="cleaning-form">
+                <div class="field">
+                    <label for="cleaning-room">Stanza</label>
+                    <select id="cleaning-room" name="room" required>
+                        <option value="">Scegli una stanza</option>
+                        <option>Cucina</option>
+                        <option>Bagno</option>
+                        <option>Soggiorno</option>
+                        <option>Ingresso</option>
+                        <option>Altra stanza</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="cleaning-task">Cosa pulire</label>
+                    <input id="cleaning-task" name="task" type="text" placeholder="Es. Lavare il pavimento" maxlength="70" required>
+                </div>
+                <div class="field">
+                    <label for="cleaning-person">Assegnata a</label>
+                    <select id="cleaning-person" name="person">
+                        <option value="">Non assegnata</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="cleaning-frequency">Frequenza</label>
+                    <select id="cleaning-frequency" name="frequency" required>
+                        <option value="1">Ogni giorno</option>
+                        <option value="2">Ogni 2 giorni</option>
+                        <option value="3">Ogni 3 giorni</option>
+                        <option value="7" selected>Ogni settimana</option>
+                        <option value="10">Ogni 10 giorni</option>
+                        <option value="14">Ogni 2 settimane</option>
+                        <option value="30">Ogni mese</option>
+                        <option value="60">Ogni 2 mesi</option>
+                        <option value="90">Ogni 3 mesi</option>
+                    </select>
+                </div>
+                <button class="primary-button" type="submit">+ Aggiungi turno</button>
+            </form>
+            <p class="cleaning-hint">I turni vengono salvati nella casa e sono visibili ai coinquilini.</p>
+        </section>
+
+        <!-- Lista dei turni: puoi segnare una pulizia fatta o rimuovere il turno. -->
+        <section class="panel cleaning-list-panel" aria-labelledby="cleaning-list-title">
+            <div class="panel-heading">
+                <div><p class="eyebrow">PROGRAMMA</p><h2 id="cleaning-list-title">Pulizie da fare</h2></div>
+                <button class="clear-button" id="clear-cleaning" type="button">Rimuovi tutti</button>
+            </div>
+            <ul id="cleaning-list" class="cleaning-list"></ul>
+            <p class="empty-state" id="cleaning-empty">Non ci sono ancora turni. Aggiungi la prima pulizia qui sopra.</p>
+        </section>
+    </main>
+</body>
+</html>

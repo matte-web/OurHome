@@ -1,0 +1,147 @@
+/* Dimensioni prevedibili per tutti gli elementi della pagina. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+/* Colori e carattere di base. */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #f7f4ed;
+    color: #34372f;
+    font-family: Arial, sans-serif;
+}
+
+/* Barra superiore con marchio, sezioni e uscita. */
+.topbar {
+    min-height: 72px;
+    padding: 0 max(5vw, calc((100vw - 1120px) / 2));
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    background: #fffdf8;
+    border-bottom: 1px solid #e8e3d8;
+}
+.brand { color: #405741; font-size: 1.25rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.brand span { margin-right: 5px; font-size: 1.5rem; }
+.topbar nav { display: flex; align-self: stretch; gap: 26px; }
+.topbar nav a { display: grid; align-items: center; border-bottom: 3px solid transparent; color: #77776d; font-size: .92rem; text-decoration: none; }
+.topbar nav a:hover, .topbar nav a.active { border-bottom-color: #5b8b6d; color: #405741; }
+.account-menu { position: relative; margin-left: auto; color: #68635a; }
+.account-menu summary { padding: 10px 13px; border: 1px solid #d8d2c6; border-radius: 10px; background: #fffdf8; color: #405741; font-size: .9rem; font-weight: 700; cursor: pointer; list-style: none; }
+.account-menu summary::-webkit-details-marker { display: none; }
+.account-menu summary::after { margin-left: 9px; content: "▾"; }
+.account-menu[open] summary { border-color: #5b8b6d; }
+.account-menu-panel { position: absolute; z-index: 5; top: calc(100% + 7px); right: 0; min-width: 230px; max-height: min(70vh, 420px); overflow-y: auto; padding: 6px; border: 1px solid #ece7dc; border-radius: 12px; background: #fffdf8; box-shadow: 0 8px 24px rgb(41 39 36 / 12%); }
+.account-menu-panel a { display: block; padding: 10px 11px; border-radius: 8px; color: #486b50; font-size: .9rem; text-decoration: none; }
+.account-menu-panel a[hidden] { display: none; }
+.account-menu-panel a:hover, .account-menu-panel a:focus-visible { background: #edf2e9; outline: none; }
+.account-menu-panel .logout { margin: 0; color: #68635a; }
+.household-switcher { display: grid; gap: 3px; padding: 5px 0 8px; border-bottom: 1px solid #ece7dc; }
+.household-switcher-label { margin: 4px 11px 3px; color: #858479; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.household-switcher button { width: 100%; padding: 9px 11px; border: 0; border-radius: 8px; background: transparent; color: #486b50; font: inherit; font-size: .88rem; text-align: left; cursor: pointer; }
+.household-switcher button:hover, .household-switcher button:focus-visible { background: #edf2e9; outline: none; }
+.household-switcher button.is-active { background: #edf2e9; color: #405741; font-weight: 700; }
+.create-household-link { border-bottom: 1px solid #ece7dc; }
+.household-dialog { width: min(460px, calc(100% - 32px)); padding: clamp(24px, 6vw, 34px); border: 1px solid #ece7dc; border-radius: 18px; background: #fffdf8; color: #34372f; box-shadow: 0 18px 60px rgb(41 39 36 / 24%); }
+.household-dialog::backdrop { background: rgb(41 39 36 / 42%); }
+.household-dialog form { display: grid; gap: 12px; }
+.household-dialog h2 { margin: 0 0 5px; }
+.household-dialog label { font-size: .9rem; font-weight: 700; }
+.household-dialog input { min-height: 46px; padding: 0 12px; border: 1px solid #d8d2c6; border-radius: 9px; background: #fff; color: #34372f; font: inherit; }
+.household-dialog input:focus { border-color: #5b8b6d; outline: 3px solid rgb(91 139 109 / 18%); }
+.household-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 5px; }
+.household-dialog-actions button { min-height: 42px; padding: 0 14px; border: 0; border-radius: 9px; font: inherit; font-weight: 700; cursor: pointer; }
+.secondary-button { background: #edf2e9; color: #486b50; }
+.household-dialog-actions .primary-button { width: auto; }
+
+/* Area centrale con larghezza massima leggibile. */
+.dashboard { width: min(1120px, calc(100% - 48px)); margin: 48px auto; }
+.dashboard-loading { width: min(100% - 48px, 1120px); margin: 48px auto; color: #77776d; text-align: center; }
+.page-context-error { width: min(100% - 32px, 680px); margin: 30px auto; padding: 14px 18px; border: 1px solid #efc9c1; border-radius: 12px; background: #fff3ef; color: #8d342b; font-size: .92rem; line-height: 1.5; }
+.household-setup { max-width: 650px; margin: 10vh auto; padding: clamp(24px, 6vw, 40px); }
+.household-setup h1 { margin-bottom: 10px; }
+.household-form { display: grid; gap: 10px; margin-top: 24px; }
+.household-setup-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.household-setup-actions button { min-height: 44px; padding: 0 15px; border: 0; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+.household-setup-actions .primary-button { width: auto; }
+.household-form label { font-size: .9rem; font-weight: 700; }
+.household-form input { min-height: 48px; padding: 0 13px; border: 1px solid #d8d2c6; border-radius: 10px; font: inherit; }
+.household-form input:focus { border-color: #5b8b6d; outline: 3px solid rgb(91 139 109 / 18%); }
+.household-message { min-height: 1.2em; margin: 4px 0; color: #486b50; font-size: .88rem; }
+.household-message.is-error { color: #a33b32; }
+.welcome { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 28px; }
+.eyebrow { margin: 0 0 8px; color: #668066; font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
+h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.45rem); }
+.welcome h1 span { color: #668066; }
+.muted { margin: 10px 0 0; color: #77776d; line-height: 1.5; }
+.primary-button, .text-button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.primary-button { min-height: 46px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; border-radius: 11px; background: #4d614b; color: #fff; text-decoration: none; }
+.primary-button:hover { background: #31483a; }
+
+/* Schede sintetiche con numeri e indicatori. */
+.summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 22px; }
+.summary-card { min-height: 110px; padding: 20px; display: flex; align-items: center; gap: 16px; border: 1px solid #ece7dc; border-radius: 16px; background: #fffdf8; }
+.summary-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; background: #edf2e9; color: #4d614b; font-size: 1.4rem; }
+.summary-card p { margin: 0 0 6px; color: #77776d; font-size: .86rem; }
+.summary-card strong { font-size: 1.25rem; }
+
+/* Griglia per attività e spese. */
+.content-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; margin-bottom: 22px; }
+.panel { padding: 24px; border: 1px solid #ece7dc; border-radius: 16px; background: #fffdf8; }
+.panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.panel-heading .eyebrow { margin-bottom: 6px; }
+h2 { margin: 0; font-size: 1.2rem; }
+.text-button { display: inline-block; padding: 8px 0 8px 8px; background: transparent; color: #486b50; font-size: .9rem; text-decoration: none; }
+.text-button:hover { text-decoration: underline; }
+.clear-button { padding: 7px 0 7px 8px; border: 0; background: transparent; color: #77776d; font: inherit; font-size: .82rem; cursor: pointer; }
+.clear-button:hover { color: #a33b32; }
+.clear-button:focus-visible { border-radius: 4px; outline: 2px solid #5b8b6d; outline-offset: 3px; }
+
+/* Lista delle attività, con caselle selezionabili e scadenze. */
+.task-list, .expense-list, .roommate-list { margin: 18px 0 0; padding: 0; list-style: none; }
+.task-list li { min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #efebe3; }
+.task-list label { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.task-list input { width: 18px; height: 18px; accent-color: #5b8b6d; }
+.task-list strong, .expense-list strong, .roommate-list strong { display: block; font-size: .92rem; }
+.task-list small, .expense-list small, .roommate-list small { display: block; margin-top: 5px; color: #858479; font-size: .8rem; }
+.task-list input:checked + span strong { color: #858479; text-decoration: line-through; }
+.summary-empty { margin: 20px 0 0; color: #858479; font-size: .88rem; line-height: 1.5; }
+.tag { padding: 6px 9px; border-radius: 20px; background: #f1efe8; color: #77776d; font-size: .72rem; white-space: nowrap; }
+.tag.urgent { background: #f8e9df; color: #9a5d3b; }
+.panel-link { display: inline-block; margin-top: 18px; color: #486b50; font-size: .88rem; font-weight: 700; text-decoration: none; }
+.panel-link:hover { text-decoration: underline; }
+
+/* Righe delle spese con importo allineato a destra. */
+.expense-list li { min-height: 68px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #efebe3; }
+.expense-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: #f3efe4; font-size: 1.1rem; }
+.expense-description { flex: 1; }
+.expense-amount { font-size: .92rem; font-weight: 700; white-space: nowrap; }
+
+/* Elenco dei coinquilini con avatar colorati. */
+.roommates-panel { margin-bottom: 40px; }
+.roommate-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.roommate-list li { display: flex; align-items: center; gap: 11px; }
+.avatar { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; font-weight: 700; }
+.avatar-green { background: #e2ecdf; color: #456447; }
+.avatar-sand { background: #f1e7d5; color: #80683e; }
+.avatar-rose { background: #f2e3df; color: #8d5f55; }
+.avatar-blue { background: #e1eaf0; color: #4f6b7b; }
+
+/* Adattamento per tablet e telefoni. */
+@media (max-width: 760px) {
+    .topbar { min-height: 64px; padding: 0 20px; gap: 18px; }
+    .topbar nav { gap: 15px; overflow-x: auto; }
+    .topbar nav a { font-size: .82rem; white-space: nowrap; }
+    .dashboard { width: min(100% - 32px, 560px); margin: 30px auto; }
+    .summary-grid { grid-template-columns: 1fr; gap: 10px; }
+    .summary-card { min-height: 82px; padding: 14px 18px; }
+    .content-grid { grid-template-columns: 1fr; gap: 14px; }
+    .roommate-list { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+    .topbar { flex-wrap: wrap; padding-top: 12px; }
+    .topbar nav { order: 3; width: 100%; height: 42px; }
+    .welcome { align-items: flex-start; flex-direction: column; }
+    .primary-button { width: 100%; }
+    .roommate-list { grid-template-columns: 1fr 1fr; }
+}

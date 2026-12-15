@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <!-- Impostazioni e stile della sezione spese. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f4ed">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="OurHome">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <title>Spese di casa | OurHome</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="spese.css">
+    <link rel="stylesheet" href="selects.css">
+    <script src="selects.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="app-context.js" defer></script>
+    <script src="spese.js" defer></script>
+</head>
+<body>
+    <!-- Menu per passare alle altre aree della casa. -->
+    <header class="topbar">
+        <a class="brand" href="dashboard.html"><span aria-hidden="true">&#8962;</span> OurHome</a>
+        <nav aria-label="Navigazione principale">
+            <a href="dashboard.html">Riepilogo</a><a href="attivita.html">Attività</a><a href="pulizie.html">Pulizie</a>
+            <a class="active" href="spese.html">Spese</a><a href="coinquilini.html">Coinquilini</a>
+        </nav>
+        <details class="account-menu">
+            <summary>Account</summary>
+            <div class="account-menu-panel">
+                <div class="household-switcher" aria-label="Cambia casa"></div>
+                <a class="create-household-link" href="dashboard.html?create-house=1">Crea un'altra casa</a>
+                <a class="edit-household-name-link" href="dashboard.html?edit-home-name=1">Cambia il mio nome in questa casa</a>
+                <a class="edit-household-link" href="dashboard.html?edit-house=1">Modifica casa</a>
+                <a class="logout" href="index.html">Esci</a>
+            </div>
+        </details>
+    </header>
+
+    <main class="dashboard secondary-page">
+        <a class="back-to-dashboard" href="dashboard.html">&larr; Torna al riepilogo</a>
+        <section class="secondary-intro">
+            <div><p class="eyebrow">CONTABILITÀ CONDIVISA</p><h1>Spese di casa</h1><p class="muted">Registra le spese comuni e tieni sott'occhio il totale.</p></div>
+            <div class="expense-totals">
+                <div class="total-card outstanding-card"><span>Ancora da pagare</span><strong id="expense-outstanding">€ 0,00</strong></div>
+                <div class="total-card"><span>Totale registrato</span><strong id="expense-total">€ 0,00</strong></div>
+            </div>
+        </section>
+
+        <!-- Inserisci importo, descrizione e persona che ha pagato. -->
+        <section class="panel entry-panel" aria-labelledby="expense-form-title">
+            <p class="eyebrow">NUOVA SPESA</p><h2 id="expense-form-title">Aggiungi una spesa</h2>
+            <form id="expense-form" class="entry-form">
+                <div class="field"><label for="expense-name">Descrizione</label><input id="expense-name" name="name" type="text" placeholder="Es. Spesa settimanale" maxlength="70" required></div>
+                <div class="field"><label for="expense-amount">Importo (€)</label><input id="expense-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required></div>
+                <div class="field"><label for="expense-payer">Pagata da</label><select id="expense-payer" name="payer" required></select></div>
+                <div class="field"><label for="expense-date">Data</label><input id="expense-date" name="date" type="date" required></div>
+                <fieldset class="split-fieldset">
+                    <legend>Dividi la spesa con</legend>
+                    <div class="participant-options" id="participant-options"></div>
+                    <small>Seleziona le persone che devono contribuire alla spesa.</small>
+                </fieldset>
+                <p class="expense-form-message" id="expense-form-message" role="status" aria-live="polite"></p>
+                <button class="primary-button" type="submit">+ Registra spesa</button>
+            </form>
+            <p class="page-hint">Le spese vengono salvate nella casa e sono visibili ai coinquilini.</p>
+        </section>
+
+        <!-- Elenco ordinato delle spese registrate. -->
+        <section class="panel entries-panel" aria-labelledby="expense-list-title">
+            <div class="panel-heading"><div><p class="eyebrow">REGISTRO</p><h2 id="expense-list-title">Spese recenti</h2></div><button class="clear-button" id="clear-expenses" type="button">Rimuovi tutte</button></div>
+            <ul id="expense-list" class="entries-list"></ul>
+            <p class="empty-state" id="expense-empty">Ancora nessuna spesa. Aggiungi la prima qui sopra.</p>
+        </section>
+    </main>
+</body>
+</html>

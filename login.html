@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <!-- Codifica, adattamento mobile, titolo e stile della pagina. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f4ed">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="OurHome">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <title>Accedi | OurHome</title>
+    <link rel="stylesheet" href="login.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+<body>
+    <!-- Racchiude la schermata di accesso e ne limita la larghezza. -->
+    <main class="login-page">
+        <!-- Link per tornare alla pagina iniziale. -->
+        <a class="back-link" href="index.html" aria-label="Torna alla pagina iniziale">← OurHome</a>
+
+        <!-- Scheda con introduzione e modulo di accesso. -->
+        <section class="login-card" aria-labelledby="login-title">
+            <div class="home-mark" aria-hidden="true">⌂</div>
+            <p class="eyebrow">Bentornato a casa</p>
+            <h1 id="login-title">Accedi</h1>
+            <p class="intro">Entra nel tuo spazio e ritrova i tuoi coinquilini.</p>
+
+            <!-- Il modulo raccoglie email e password; required li rende obbligatori. -->
+            <form id="login-form">
+                <label for="email">Email</label>
+                <!-- type=email verifica il formato e autocomplete aiuta il browser. -->
+                <input id="email" name="email" type="email" placeholder="nome@esempio.it" autocomplete="email" required>
+
+                <label for="password">Password</label>
+                <!-- type=password nasconde i caratteri digitati. -->
+                <input id="password" name="password" type="password" placeholder="La tua password" autocomplete="current-password" required>
+
+                <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+                <button type="submit">Accedi</button>
+            </form>
+
+            <p class="register-prompt">Non hai ancora un account? <a href="registrati.html">Registrati</a></p>
+        </section>
+    </main>
+</body>
+</html>
+            <!-- Link alla registrazione per chi non ha ancora un account. -->

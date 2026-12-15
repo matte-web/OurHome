@@ -1,0 +1,87 @@
+/* Include bordi e spaziature nelle dimensioni dichiarate degli elementi. */
+* {
+    box-sizing: border-box;
+}
+
+/* Stile generale: centratura, colori e carattere della pagina. */
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 3vh 5vw 6vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #f7f4ed;
+    color: #34372f;
+    font-family: Arial, sans-serif;
+}
+
+/* Limita la larghezza del contenuto e centra il testo. */
+.home {
+    width: min(100%, 430px);
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Dimensioni e spaziatura dei titoli. */
+h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+    line-height: 1.15;
+}
+
+h2 {
+    margin: 0 0 24px;
+    font-size: clamp(1rem, 4.5vw, 1.2rem);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* Mantiene l'immagine proporzionata e adattabile allo schermo. */
+.home-image {
+    display: block;
+    width: min(100%, 340px);
+    max-height: 38vh;
+    object-fit: contain;
+    margin: 0 auto 24px;
+}
+
+/* Contenitore verde dei pulsanti di navigazione. */
+.auth-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: min(100%, 280px);
+    margin: 0 auto;
+    padding: 14px;
+    border: 1px solid #ece7dc;
+    border-radius: 18px;
+    background: #fffdf8;
+    box-shadow: 0 8px 24px rgb(41 39 36 / 8%);
+}
+
+/* Aspetto e area cliccabile dei singoli pulsanti. */
+.auth-buttons button {
+    min-height: 50px;
+    padding: 12px 10px;
+    border: 0;
+    border-radius: 12px;
+    background: #4d614b;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Cambia colore quando il puntatore passa sul pulsante. */
+.auth-buttons button:hover {
+    background: #31483a;
+}
+
+/* Riduce i margini sui telefoni con schermi molto stretti. */
+@media (max-width: 360px) {
+    body {
+        padding: 24px 16px;
+    }
+
+}

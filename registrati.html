@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <!-- Impostazioni base, lingua e foglio di stile della pagina. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f4ed">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="OurHome">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <title>Registrati | OurHome</title>
+    <link rel="stylesheet" href="registrati.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+<body>
+    <!-- Contiene il link di ritorno e la scheda di registrazione. -->
+    <main class="register-page">
+        <!-- Torna alla pagina iniziale. -->
+        <a class="back-link" href="index.html" aria-label="Torna alla pagina iniziale">&larr; OurHome</a>
+
+        <!-- Scheda con introduzione e modulo per creare un account. -->
+        <section class="register-card" aria-labelledby="register-title">
+            <div class="home-mark" aria-hidden="true">&#8962;</div>
+            <p class="eyebrow">Benvenuto a casa</p>
+            <h1 id="register-title">Registrati</h1>
+            <p class="intro">Crea il tuo account e inizia a condividere la tua casa con i tuoi coinquilini.</p>
+
+            <!-- I campi obbligatori raccolgono i dati per la registrazione. -->
+            <form id="register-form">
+                <label for="name">Nome</label>
+                <input id="name" name="name" type="text" placeholder="Il tuo nome" autocomplete="name" required>
+
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="nome@esempio.it" autocomplete="email" required>
+
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="Crea una password" autocomplete="new-password" minlength="8" required>
+
+                <label for="confirm-password">Conferma password</label>
+                <input id="confirm-password" name="confirm-password" type="password" placeholder="Ripeti la password" autocomplete="new-password" minlength="8" required>
+
+                <!-- Il messaggio viene aggiornato dallo script dopo il controllo dei campi. -->
+                <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+                <button type="submit">Crea account</button>
+            </form>
+
+            <!-- Link alla schermata di accesso per chi ha già un account. -->
+            <p class="login-prompt">Hai già un account? <a href="login.html">Accedi</a></p>
+        </section>
+    </main>
+
+</body>
+</html>

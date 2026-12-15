@@ -1,0 +1,50 @@
+/* Spaziatura per la pagina dei turni di pulizia. */
+.cleaning-page { max-width: 1000px; }
+.back-to-dashboard { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 24px; padding: 10px 14px; border: 1px solid #d9e3d5; border-radius: 10px; background: #fffdf8; color: #486b50; font-size: .9rem; font-weight: 700; text-decoration: none; transition: background-color .15s ease, transform .15s ease; }
+.back-to-dashboard:hover { background: #edf2e9; transform: translateX(-2px); }
+.back-to-dashboard:focus-visible { outline: 3px solid rgb(91 139 109 / 30%); outline-offset: 2px; }
+.cleaning-intro { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 26px; }
+.cleaning-progress { width: 112px; height: 92px; display: grid; align-content: center; justify-items: center; border-radius: 16px; background: #e8eee4; color: #486b50; }
+.cleaning-progress strong { font-size: 1.8rem; }
+.cleaning-progress span { margin-top: 3px; font-size: .75rem; }
+
+/* Modulo per aggiungere un turno e scegliere la sua ricorrenza. */
+.cleaning-form-panel { margin-bottom: 20px; }
+.cleaning-form-panel h2 { margin-bottom: 20px; }
+.cleaning-form { display: grid; grid-template-columns: 1fr 1.4fr 1fr 1fr auto; align-items: end; gap: 12px; }
+.cleaning-form .field { display: grid; gap: 8px; }
+.cleaning-form label { color: #55574e; font-size: .83rem; font-weight: 700; }
+.cleaning-form input, .cleaning-form select { width: 100%; min-height: 46px; padding: 0 10px; border: 1px solid #d8d2c6; border-radius: 9px; background: #fff; color: #34372f; font: inherit; }
+.cleaning-form input:focus, .cleaning-form select:focus { border-color: #5b8b6d; outline: 3px solid rgb(91 139 109 / 18%); }
+.cleaning-form .primary-button { min-height: 46px; padding: 0 13px; white-space: nowrap; }
+.cleaning-hint { margin: 14px 0 0; color: #858479; font-size: .8rem; }
+
+/* Schede del programma di pulizia. */
+.cleaning-list { margin: 14px 0 0; padding: 0; list-style: none; }
+.cleaning-item { min-height: 82px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #efebe3; }
+.cleaning-room-icon { width: 42px; height: 42px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 13px; background: #edf2e9; color: #486b50; font-size: 1.15rem; }
+.cleaning-description { flex: 1; min-width: 0; }
+.cleaning-description strong { display: block; overflow-wrap: anywhere; font-size: .93rem; }
+.cleaning-description small { display: block; margin-top: 5px; color: #858479; font-size: .8rem; }
+.cleaning-status { padding: 6px 9px; border-radius: 18px; background: #f8e9df; color: #9a5d3b; font-size: .74rem; white-space: nowrap; }
+.cleaning-status.up-to-date { background: #e8eee4; color: #486b50; }
+.cleaning-item.is-done .cleaning-description strong { color: #858479; }
+.mark-cleaned { min-height: 36px; padding: 0 11px; border: 1px solid #d9e3d5; border-radius: 9px; background: #fff; color: #486b50; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.mark-cleaned:hover { background: #edf2e9; }
+.delete-cleaning { width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: #858479; font-size: 1.2rem; cursor: pointer; }
+.delete-cleaning:hover { background: #f8e9df; color: #a33b32; }
+
+/* Su tablet e telefono i campi vanno su più righe. */
+@media (max-width: 950px) {
+    .cleaning-form { grid-template-columns: repeat(2, 1fr); }
+    .cleaning-form .primary-button { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+    .cleaning-page { width: min(100% - 32px, 560px); }
+    .cleaning-intro { align-items: flex-start; }
+    .cleaning-progress { width: 88px; height: 78px; flex: 0 0 auto; }
+    .cleaning-form { grid-template-columns: 1fr; }
+    .cleaning-form .primary-button { grid-column: auto; width: 100%; }
+    .cleaning-item { flex-wrap: wrap; padding: 12px 0; }
+    .cleaning-status { margin-left: 56px; }
+}
