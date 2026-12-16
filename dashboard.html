@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <!-- Impostazioni della pagina e collegamento allo stile della dashboard. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f4ed">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="OurHome">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <title>La mia casa | OurHome</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="dashboard.js" defer></script>
+</head>
+<body>
+    <!-- Barra di navigazione per le aree principali dell'organizzazione. -->
+    <header class="topbar">
+        <a class="brand" href="dashboard.html"><span aria-hidden="true">&#8962;</span> OurHome</a>
+        <nav aria-label="Navigazione principale">
+            <a class="active" href="#riepilogo">Riepilogo</a>
+            <a href="attivita.html">Attività</a>
+            <a href="pulizie.html">Pulizie</a>
+            <a href="spese.html">Spese</a>
+            <a href="coinquilini.html">Coinquilini</a>
+            <a href="chat.html">Chat</a>
+        </nav>
+        <details class="account-menu">
+            <summary>Account</summary>
+            <div class="account-menu-panel">
+                <div class="household-switcher" aria-label="Cambia casa"></div>
+                <a class="create-household-link" href="dashboard.html?create-house=1">Crea un'altra casa</a>
+                <a class="edit-household-name-link" href="dashboard.html?edit-home-name=1">Cambia il mio nome in questa casa</a>
+                <a class="edit-household-link" href="dashboard.html?edit-house=1">Modifica casa</a>
+                <a class="chat-account-link" href="chat.html">Chat di gruppo</a>
+                <a class="logout" href="index.html">Esci</a>
+            </div>
+        </details>
+    </header>
+
+    <p class="dashboard-loading" id="dashboard-loading" role="status">Controllo l'accesso…</p>
+    <main class="dashboard" id="riepilogo" hidden>
+        <!-- Mostrata agli utenti appena registrati, prima di aprire il riepilogo. -->
+        <section class="panel household-setup" id="household-setup" aria-labelledby="household-title" hidden>
+            <p class="eyebrow">PRIMO PASSO</p>
+            <h1 id="household-title">Crea la tua casa</h1>
+            <p class="muted">Dai un nome alla casa condivisa. In seguito potrai aggiungere i coinquilini.</p>
+            <form id="household-form" class="household-form">
+                <label for="household-name">Nome della casa</label>
+                <input id="household-name" name="name" type="text" maxlength="100" placeholder="Es. Casa in centro" required>
+                <p class="household-message" id="household-message" role="status" aria-live="polite"></p>
+                <div class="household-setup-actions">
+                    <button class="secondary-button" id="cancel-household-setup" type="button" hidden>Annulla</button>
+                    <button class="primary-button" type="submit">Crea casa</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Titolo e descrizione della casa condivisa. -->
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">IL TUO SPAZIO CONDIVISO</p>
+                <h1 id="household-name-title">Casa dolce casa <span aria-hidden="true">&#8962;</span></h1>
+                <p class="muted">Tieni tutto in ordine, insieme ai tuoi coinquilini.</p>
+            </div>
+            <a class="primary-button" href="coinquilini.html">+ Invita coinquilino</a>
+        </section>
+
+        <!-- Tre indicatori riassumono le cose da tenere d'occhio. -->
+        <section class="summary-grid" aria-label="Riepilogo della casa">
+            <article class="summary-card">
+                <span class="summary-icon" aria-hidden="true">&#9745;</span>
+                <div><p>Attività aperte</p><strong id="open-activity-count">0</strong></div>
+            </article>
+            <article class="summary-card">
+                <span class="summary-icon" aria-hidden="true">&#8364;</span>
+                <div><p>Spese da dividere</p><strong id="expense-total">€ 0,00</strong></div>
+            </article>
+            <article class="summary-card" id="coinquilini">
+                <span class="summary-icon" aria-hidden="true">&#9825;</span>
+                <div><p>Coinquilini</p><strong id="roommate-count">0 persone</strong></div>
+            </article>
+        </section>
+
+        <div class="content-grid">
+            <!-- Attività domestiche: le caselle sono selezionabili. -->
+            <section class="panel tasks-panel" id="attivita" aria-labelledby="tasks-title">
+                <div class="panel-heading">
+                    <div><p class="eyebrow">DA FARE</p><h2 id="tasks-title">Attività di casa</h2></div>
+                    <a class="text-button" href="attivita.html">+ Aggiungi</a>
+                </div>
+                <ul class="task-list" id="task-summary"></ul>
+                <p class="summary-empty" id="summary-empty">Non hai ancora attività. Aggiungine una dalla schermata Attività.</p>
+                <a class="panel-link" href="attivita.html">Vedi tutte le attività <span aria-hidden="true">→</span></a>
+            </section>
+
+            <!-- Ultime spese condivise e stato della divisione. -->
+            <section class="panel expenses-panel" id="spese" aria-labelledby="expenses-title">
+                <div class="panel-heading">
+                    <div><p class="eyebrow">CONTABILITÀ</p><h2 id="expenses-title">Spese recenti</h2></div>
+                    <a class="text-button" href="spese.html">+ Aggiungi</a>
+                </div>
+                <ul class="expense-list" id="expense-summary"></ul>
+                <p class="summary-empty" id="expense-empty">Ancora nessuna spesa registrata.</p>
+                <a class="panel-link" href="spese.html">Apri le spese <span aria-hidden="true">→</span></a>
+            </section>
+        </div>
+
+        <!-- Elenco del gruppo che condivide la casa. -->
+        <section class="panel roommates-panel" aria-labelledby="roommates-title">
+            <div class="panel-heading">
+                <div><p class="eyebrow">IL GRUPPO</p><h2 id="roommates-title">I tuoi coinquilini</h2></div>
+                <a class="panel-link" href="coinquilini.html">Gestisci gruppo <span aria-hidden="true">→</span></a>
+            </div>
+            <ul class="roommate-list" id="roommate-summary"></ul>
+            <p class="summary-empty" id="roommate-empty">Aggiungi i coinquilini della casa.</p>
+        </section>
+    </main>
+    <dialog class="household-dialog" id="edit-household-dialog" aria-labelledby="edit-household-title">
+        <form id="edit-household-form">
+            <p class="eyebrow">IMPOSTAZIONI</p>
+            <h2 id="edit-household-title">Modifica casa</h2>
+            <label for="edit-household-name">Nome della casa</label>
+            <input id="edit-household-name" name="name" type="text" maxlength="100" required>
+            <p class="household-message" id="edit-household-message" role="status" aria-live="polite"></p>
+            <div class="household-dialog-actions">
+                <button class="secondary-button" id="cancel-edit-household" type="button">Annulla</button>
+                <button class="primary-button" type="submit">Salva modifiche</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog class="household-dialog" id="edit-household-name-dialog" aria-labelledby="edit-household-name-title">
+        <form id="edit-household-name-form">
+            <p class="eyebrow">NOME IN QUESTA CASA</p>
+            <h2 id="edit-household-name-title">Cambia il mio nome</h2>
+            <label for="edit-household-member-name">Il nome che vedranno i coinquilini</label>
+            <input id="edit-household-member-name" name="name" type="text" maxlength="60" required>
+            <p class="household-message" id="edit-household-name-message" role="status" aria-live="polite"></p>
+            <div class="household-dialog-actions">
+                <button class="secondary-button" id="cancel-edit-household-name" type="button">Annulla</button>
+                <button class="primary-button" type="submit">Salva modifiche</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
