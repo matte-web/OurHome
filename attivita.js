@@ -8,6 +8,7 @@
     const nameInput = document.querySelector("#activity-name");
     const personSelect = document.querySelector("#activity-person");
     const dateInput = document.querySelector("#activity-date");
+    const timeInput = document.querySelector("#activity-time");
     const activityList = document.querySelector("#activity-list");
     const emptyState = document.querySelector("#empty-state");
     const activityCount = document.querySelector("#activity-count");
@@ -33,7 +34,7 @@
         setMessage("Carico le attività…");
         const { data, error } = await client
             .from("activities")
-            .select("id, title, assigned_to, due_on, is_done, created_at")
+            .select("id, title, assigned_to, due_on, due_time, is_done, created_at")
             .eq("household_id", householdId)
             .order("created_at", { ascending: false });
 
@@ -82,6 +83,7 @@
             const detailParts = [];
             if (activity.assigned_to) detailParts.push(`Assegnata a ${memberById.get(activity.assigned_to)?.name || "coinquilino"}`);
             if (activity.due_on) detailParts.push(`Entro il ${new Date(`${activity.due_on}T00:00:00`).toLocaleDateString("it-IT")}`);
+            if (activity.due_time) detailParts.push(`alle ${activity.due_time.slice(0, 5)}`);
             details.textContent = detailParts.join(" · ") || "Nessuna scadenza o assegnatario";
             text.append(title, details);
 
@@ -119,6 +121,7 @@
             title,
             assigned_to: personSelect.value || null,
             due_on: dateInput.value || null,
+            due_time: timeInput.value || null,
             created_by: user.id,
         });
         submitButton.disabled = false;
