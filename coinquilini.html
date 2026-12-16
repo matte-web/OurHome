@@ -16,6 +16,8 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="supabase-config.js" defer></script>
     <script src="supabase-client.js" defer></script>
+    <script src="notifications.js" defer></script>
+    <script src="language.js" defer></script>
     <script src="app-context.js" defer></script>
     <script src="coinquilini.js" defer></script>
 </head>
@@ -49,11 +51,11 @@
 
         <!-- Inserisci una persona per aggiungerla all'elenco della casa. -->
         <section class="panel entry-panel" aria-labelledby="roommate-form-title">
-            <p class="eyebrow">NUOVO COINQUILINO</p><h2 id="roommate-form-title">Aggiungi una persona</h2>
+            <p class="eyebrow">CODICE CASA</p><h2 id="roommate-form-title">Entra in una casa</h2>
             <form id="roommate-form" class="roommate-form">
-                <div class="field"><label for="roommate-email">Email dell'account OurHome</label><input id="roommate-email" name="email" type="email" placeholder="nome@esempio.it" maxlength="100" required></div>
-                <p class="roommate-message" id="roommate-message" role="status" aria-live="polite">La persona deve prima registrarsi e confermare la propria email.</p>
-                <button class="primary-button" type="submit">+ Aggiungi coinquilino</button>
+                <div class="field"><label for="roommate-code">Password di invito</label><input id="roommate-code" name="code" type="text" placeholder="Inserisci il codice della casa" maxlength="16" required></div>
+                <p class="roommate-message" id="roommate-message" role="status" aria-live="polite">Chiedi il codice a un coinquilino già nella casa.</p>
+                <button class="primary-button" type="submit">Entra nella casa</button>
             </form>
             <p class="page-hint">L'elenco è condiviso con i membri della casa.</p>
         </section>

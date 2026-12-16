@@ -9,13 +9,13 @@
     const roommateEmpty = document.querySelector("#roommate-empty");
     const roommateTotal = document.querySelector("#roommate-total");
     const roommateMessage = document.querySelector("#roommate-message");
-    const emailInput = document.querySelector("#roommate-email");
+    const codeInput = document.querySelector("#roommate-code");
     const colors = ["avatar-green", "avatar-sand", "avatar-rose", "avatar-blue"];
     let members = context.members;
     const currentMember = members.find((member) => member.id === user.id);
     const isOwner = currentMember?.role === "owner";
 
-    if (!isOwner) roommateForm.hidden = true;
+    // L'ingresso tramite codice è aperto a ogni utente autenticato.
 
     async function refreshMembers() {
         const { data: rows, error } = await client.from("household_members")
@@ -88,30 +88,27 @@
 
     roommateForm.addEventListener("submit", async (event) => {
         event.preventDefault();
-        const email = emailInput.value.trim();
-        if (!email) return;
+        const code = codeInput.value.trim();
+        if (!code) return;
         const button = roommateForm.querySelector('button[type="submit"]');
         button.disabled = true;
-        showMessage("Aggiungo il coinquilino…");
-        const { error } = await client.rpc("add_household_member_by_email", {
-            p_household_id: householdId,
-            p_email: email,
-        });
+        showMessage("Verifico il codice…");
+        const { data: joinedHouseholdId, error } = await client.rpc("join_household_by_code", { p_code: code });
         button.disabled = false;
 
         if (error) {
             if (error.code === "P0002") {
-                showMessage("Non trovo un account confermato con questa email. Chiedi alla persona di registrarsi, confermare l'indirizzo e riprova.", true);
+                showMessage("Codice non valido. Controllalo e riprova.", true);
             } else if (error.code === "42501") {
-                showMessage("Non hai i permessi per aggiungere persone a questa casa. Controlla di aver selezionato una casa di cui sei proprietario.", true);
+                showMessage("Accedi di nuovo per usare il codice d'invito.", true);
             } else {
                 showMessage(`Errore durante l'aggiunta (${error.code || "Supabase"}): ${error.message}`, true);
             }
             return;
         }
-        roommateForm.reset();
-        showMessage("Coinquilino aggiunto alla casa.");
-        await refreshMembers();
+        window.localStorage.setItem("ourhome.activeHouseholdId", joinedHouseholdId);
+        showMessage("Accesso riuscito. Apro la casa…");
+        window.location.assign("dashboard.html");
     });
 
     renderMembers();
